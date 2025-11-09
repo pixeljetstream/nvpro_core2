@@ -52,6 +52,7 @@ macro(nvpro2_find_vulkan_shared_library NAME)
   endif()
 endmacro()
 
+nvpro2_find_vulkan_shared_library(dxcompiler)
 nvpro2_find_vulkan_shared_library(shaderc_shared) # ShaderC library/SO and DLL
 nvpro2_find_vulkan_shared_library(SPIRV-Tools-shared) # SPIRV-Tools library/SO and DLL
 
@@ -63,6 +64,8 @@ if(Vulkan_FOUND)
   message(STATUS "  GLSLANG Validator         : ${Vulkan_GLSLANG_VALIDATOR_EXECUTABLE}")
   message(STATUS "  ShaderC Import Library    : ${Vulkan_SHADERC_SHARED_LIBRARY}")
   message(STATUS "  ShaderC Shared Library    : ${Vulkan_SHADERC_SHARED_DLL}")
+  message(STATUS "  DXC Import Library        : ${Vulkan_DXCOMPILER_LIBRARY}")
+  message(STATUS "  DXC Shared Library        : ${Vulkan_DXCOMPILER_DLL}")
   message(STATUS "  SPIRV-Tools Import Library: ${Vulkan_SPIRV_TOOLS_SHARED_LIBRARY}")
   message(STATUS "  SPIRV-Tools Shared Library: ${Vulkan_SPIRV_TOOLS_SHARED_DLL}")
   if(Vulkan_VOLK_DIR)
